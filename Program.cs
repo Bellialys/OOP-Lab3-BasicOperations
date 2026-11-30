@@ -1,6 +1,18 @@
 namespace Basics {
     internal class Program {
         static void Main(string[] args) {
+            try {
+                RunMenu();
+            } catch (System.IO.EndOfStreamException) {
+                Console.WriteLine("Ввід завершено. Роботу програми закінчено.");
+            }
+        }
+
+        static string ReadInput() {
+            return Console.ReadLine() ?? throw new System.IO.EndOfStreamException();
+        }
+
+        static void RunMenu() {
             Console.InputEncoding = System.Text.Encoding.UTF8;
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -19,7 +31,7 @@ namespace Basics {
                 Console.WriteLine("0 — Вийти");
                 Console.Write("Оберіть завдання: ");
 
-                string choice = Console.ReadLine() ?? "";
+                string choice = ReadInput();
 
                 switch (choice) {
                     case "1": {
@@ -60,7 +72,7 @@ namespace Basics {
 
         static void ReverseNumber() {
             Console.Write("Введіть ціле число будь-якої довжини: ");
-            string input = (Console.ReadLine() ?? "").Trim();
+            string input = (ReadInput()).Trim();
 
             char sign;
             string digits;
@@ -128,7 +140,7 @@ namespace Basics {
 
         static void RemoveWordsOrDigits() {
             Console.Write("Введіть текст: ");
-            string text = Console.ReadLine() ?? "";
+            string text = ReadInput();
             string trimmedText = text.Trim();
 
             char sign;
@@ -243,14 +255,14 @@ namespace Basics {
             Console.WriteLine("4 — Трикутник");
             Console.Write("Оберіть фігуру: ");
 
-            string figure = Console.ReadLine() ?? "";
+            string figure = ReadInput();
 
             switch (figure) {
                 case "1": {
                         double side = ReadPositiveDouble("Введіть сторону квадрата: ");
                         double area = side * side;
 
-                        Console.WriteLine("Площа квадрата: " + Math.Round(area, 10));
+                        PrintArea("Площа квадрата", area);
                         break;
                     }
 
@@ -258,7 +270,7 @@ namespace Basics {
                         double radius = ReadPositiveDouble("Введіть радіус круга: ");
                         double area = Math.PI * radius * radius;
 
-                        Console.WriteLine("Площа круга: " + Math.Round(area, 10));
+                        PrintArea("Площа круга", area);
                         break;
                     }
 
@@ -267,7 +279,7 @@ namespace Basics {
                         double sideB = ReadPositiveDouble("Введіть другу сторону: ");
                         double area = sideA * sideB;
 
-                        Console.WriteLine("Площа прямокутника: " + Math.Round(area, 10));
+                        PrintArea("Площа прямокутника", area);
                         break;
                     }
 
@@ -276,7 +288,7 @@ namespace Basics {
                         double height = ReadPositiveDouble("Введіть висоту трикутника: ");
                         double area = triangleBase * height / 2;
 
-                        Console.WriteLine("Площа трикутника: " + Math.Round(area, 10));
+                        PrintArea("Площа трикутника", area);
                         break;
                     }
 
@@ -288,10 +300,19 @@ namespace Basics {
         }
 
 
+        static void PrintArea(string title, double area) {
+            if (!double.IsFinite(area)) {
+                Console.WriteLine("Помилка: результат перевищує допустимий діапазон чисел.");
+                return;
+            }
+
+            Console.WriteLine(title + ": " + Math.Round(area, 10));
+        }
+
         static double ReadPositiveDouble(string message) {
             while (true) {
                 Console.Write(message);
-                string input = (Console.ReadLine() ?? "").Trim();
+                string input = (ReadInput()).Trim();
 
                 double value;
 
@@ -353,7 +374,7 @@ namespace Basics {
 
         static void ReplaceCharacters() {
             Console.Write("Введіть текст: ");
-            string text = Console.ReadLine() ?? "";
+            string text = ReadInput();
 
             char[] characters = text.ToCharArray();
 
@@ -414,7 +435,7 @@ namespace Basics {
         static int ReadNonNegativeInteger(string message) {
             while (true) {
                 Console.Write(message);
-                string input = (Console.ReadLine() ?? "").Trim();
+                string input = (ReadInput()).Trim();
 
                 int value;
 
